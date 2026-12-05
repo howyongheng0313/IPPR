@@ -1,6 +1,4 @@
 .DS_Store
 raw-nii/
 yh-dataset/
-__pycache__/
-*.py[cod]
-/tests/
+hm-dataset/
