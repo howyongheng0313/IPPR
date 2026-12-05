@@ -2,3 +2,6 @@
 raw-nii/
 yh-dataset/
 hm-dataset/
+__pycache__/
+*.py[cod]
+/tests/
