@@ -5,6 +5,7 @@ import hashlib
 import numpy as np
 import streamlit as st
 
+from PIPELINE.kokwai_pipeline import MODEL_PATH as KOKWAI_MODEL_PATH, run_pipeline as run_kokwai_pipeline
 from PIPELINE.hinmen_pipeline import MODEL_PATH as HINMEN_MODEL_PATH, run_pipeline as run_hinmen_pipeline
 from PIPELINE.yongheng_pipeline import MODEL_PATH, run_pipeline
 from PIPELINE.yuhang_pipeline import MODEL_PATH as YUHANG_MODEL_PATH, run_pipeline as run_yuhang_pipeline
@@ -27,10 +28,10 @@ PIPELINES = {
         "positive_label": 2,
         "model_path": HINMEN_MODEL_PATH,
     },
-    "KokWai-Liver Tumour (Pending)": {
-        "run": None,
+    "KokWai-Liver Tumour (Anisotropic -> Adaptive Local -> Logistic Regression)": {
+        "run": run_kokwai_pipeline,
         "positive_label": 2,
-        "model_path": None,
+        "model_path": KOKWAI_MODEL_PATH,
     },
 }
 CLASS_NAMES = {1: "Liver (1)", 2: "Liver tumor (2)"}
