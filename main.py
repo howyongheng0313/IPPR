@@ -7,6 +7,7 @@ import streamlit as st
 
 from PIPELINE.hinmen_pipeline import MODEL_PATH as HINMEN_MODEL_PATH, run_pipeline as run_hinmen_pipeline
 from PIPELINE.yongheng_pipeline import MODEL_PATH, run_pipeline
+from PIPELINE.yuhang_pipeline import MODEL_PATH as YUHANG_MODEL_PATH, run_pipeline as run_yuhang_pipeline
 from prototype_utils import calculate_dice, classification_metrics, make_overlay, read_png, read_spacing_mm
 
 # Replace Pending with the chosen algorithms, then connect the function and model path.
@@ -16,10 +17,10 @@ PIPELINES = {
         "positive_label": 1,
         "model_path": MODEL_PATH,
     },
-    "YuHang-Liver (Pending)": {
-        "run": None,
+    "YuHang-Liver (Gaussian -> Split-and-Merge -> KNN)": {
+        "run": run_yuhang_pipeline,
         "positive_label": 1,
-        "model_path": None,
+        "model_path": YUHANG_MODEL_PATH,
     },
     "HinMen-Liver Tumour (Anisotropic -> Region Growing -> Random Forest)": {
         "run": run_hinmen_pipeline,
